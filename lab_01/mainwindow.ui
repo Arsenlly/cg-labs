@@ -175,6 +175,16 @@
        </property>
       </widget>
      </item>
+     <item>
+      <widget class="QPushButton" name="buttonClear">
+       <property name="styleSheet">
+        <string notr="true">background-color:red</string>
+       </property>
+       <property name="text">
+        <string>Очистить поле</string>
+       </property>
+      </widget>
+     </item>
     </layout>
    </widget>
   </widget>

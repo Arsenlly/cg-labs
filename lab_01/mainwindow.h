@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include <QGraphicsScene>
+#include <QGraphicsTextItem>
 #include <QMessageBox>
 
 #include "points.h"
@@ -24,10 +25,15 @@ public:
 private slots:
     void on_buttonAppend1_clicked();
     void on_buttonAppend2_clicked();
+    void on_buttonDelete_clicked();
+    void on_buttonEdit_clicked();
+    void on_buttonClear_clicked();
     void on_buttonSolve_clicked();
 
 private:
     void setupTables();
+    void refreshScene();
+    void drawPoints();
     void add_row_in_table1(double x, double y);
     void add_row_in_table2(double x, double y);
 
