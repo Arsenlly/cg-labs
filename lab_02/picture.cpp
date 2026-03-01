@@ -47,7 +47,7 @@ err_t read_picture(picture_t &picture, FILE *file)
 
 err_t load_picture(picture_t &picture)
 {
-    FILE *file = ("filename", "r");
+    FILE *file = fopen("filename", "r");
     err_t rc = ERR_OK;
 
     if (!file)
