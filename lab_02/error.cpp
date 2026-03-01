@@ -18,10 +18,10 @@ void error_message(err_t error)
         QMessageBox::critical(NULL, "Ошибка", "Ошибка выделения памяти!");
         break;
     case ERR_NO_POINTS:
-        QMessageBox::critical(NULL, "Ошибка", "Модель не загружена!");
+        QMessageBox::critical(NULL, "Ошибка", "Рисунок не загружен!");
         break;
     case ERR_NO_LINES:
-        QMessageBox::critical(NULL, "Ошибка", "Модель не загружена!");
+        QMessageBox::critical(NULL, "Ошибка", "Рисунок не загружен!");
         break;
     case ERR_NO_SCENE:
         QMessageBox::critical(NULL, "Ошибка", "Сцена не загружена!");
@@ -30,7 +30,7 @@ void error_message(err_t error)
         QMessageBox::critical(NULL, "Ошибка", "Количество точек должно быть больше нуля!");
         break;
     case ERR_RANGE_N_LINES:
-        QMessageBox::critical(NULL, "Ошибка", "Количество рёбер должно быть больше нуля!");
+        QMessageBox::critical(NULL, "Ошибка", "Количество линий должно быть больше нуля!");
         break;
     default:
         QMessageBox::critical(NULL, "Ошибка", "Неизвестная ошибка!");

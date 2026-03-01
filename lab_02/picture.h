@@ -22,5 +22,6 @@ err_t move_picture(picture_t &picture, const move_t &move);
 err_t scale_picture(picture_t &picture, const scale_t &scale);
 err_t rotate_picture(picture_t &picture, const double angle);
 void set_center_picture(picture_t &picture, const point_t &center);
+err_t undo_picture(picture_t &picture, const last_transform_t &last_transform);
 
 #endif // PICTURE_H

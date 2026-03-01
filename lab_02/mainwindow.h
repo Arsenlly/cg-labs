@@ -25,6 +25,7 @@ private slots:
     void on_buttonScale_clicked();
     void on_buttonMove_clicked();
     void on_buttonSetCenter_clicked();
+    void on_buttonUndo_clicked();
 
 private:
     void read_scale_data(scale_t &scale);

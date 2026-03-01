@@ -47,7 +47,7 @@ err_t read_picture(picture_t &picture, FILE *file)
 
 err_t load_picture(picture_t &picture)
 {
-    FILE *file = fopen("filename", "r");
+    FILE *file = ("filename", "r");
     err_t rc = ERR_OK;
 
     if (!file)
@@ -70,6 +70,31 @@ err_t load_picture(picture_t &picture)
                 picture = tmp_picture;
             }
         }
+    }
+    return rc;
+}
+
+err_t undo_picture(picture_t &picture, const last_transform_t &last_transform)
+{
+    err_t rc = ERR_OK;
+    if (last_transform.type == MOVE_PICTURE)
+    {
+        move_t move;
+        move.dx = -last_transform.move.dx;
+        move.dy = -last_transform.move.dy;
+        rc = move_picture(picture, move);
+    }
+    else if (last_transform.type == SCALE_PICTURE)
+    {
+        scale_t scale;
+        scale.kx = 1 / last_transform.scale.kx;
+        scale.ky = 1 / last_transform.scale.ky;
+        rc = scale_picture(picture, scale);
+    }
+    else if (last_transform.type == ROTATE_PICTURE)
+    {
+        double angle = -last_transform.rotate_angle;
+        rc = rotate_picture(picture, angle);
     }
     return rc;
 }

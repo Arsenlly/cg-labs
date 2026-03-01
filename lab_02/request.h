@@ -17,6 +17,7 @@ enum type_request_t
     SCALE,
     ROTATE,
     SET_CENTER,
+    UNDO,
     EXIT
 };
 

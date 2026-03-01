@@ -155,3 +155,21 @@ void MainWindow::on_buttonSetCenter_clicked()
             error_message(rc);
     }
 }
+
+void MainWindow::on_buttonUndo_clicked()
+{
+    request_t request;
+
+    request.type = UNDO;
+
+    err_t rc = handle_request(request);
+
+    if (rc)
+        error_message(rc);
+    else
+    {
+        rc = draw();
+        if (rc)
+            error_message(rc);
+    }
+}
